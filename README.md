@@ -1,0 +1,36 @@
+# Hi, I'm Xiaotian Wang (`xtianWang`) 👋
+
+CS Undergraduate (Class of 2028) · Focusing on **AI/Agent Engineering** & **Python High-Concurrency Backend**.
+
+---
+
+## Featured Projects
+
+### 1. [BugFlow](https://github.com/xtianWang/BugFlow) — Controlled AI Debug Agent & Issue Tracker
+> FastAPI Issue Tracker + Controlled AI Debug Agent & 9-Tool MCP Server
+
+- **Agentic Architecture**: Built a controlled debugging workflow with Hybrid RAG memory, 0-token AST spec compiler, and patch lineage tracking.
+- **Security & Isolation**: Executes untrusted code patches inside a **gVisor (`runsc`) sandbox** with strict verification gates.
+- **MCP Integration**: Exposes a 9-tool Model Context Protocol (MCP) server for structured agent-environment interaction.
+
+### 2. [MiniLLM-Gateway](https://github.com/xtianWang/MiniLLM-Gateway) — High-Concurrency Async LLM Gateway
+> Lightweight OpenAI-compatible async LLM gateway + offline benchmark CLI (~1,900 LOC, zero external middleware)
+
+- **Async Networking & Streaming**: FastAPI `lifespan`-managed shared `httpx.AsyncClient` connection pool, zero-buffer SSE token streaming with cancellation-safe resource cleanup, and `X-Request-ID` structured JSON access logs.
+- **Resilience & Concurrency Control**: Per-API-key async Token Bucket rate limiter (`429` + `Retry-After`), 3-state Circuit Breaker FSM (`CLOSED → OPEN → HALF_OPEN`), multi-upstream failover, TTL+LRU cache, and `asyncio.Future`-based **Singleflight** request coalescing.
+- **Observability & Offline Verification**: Built-in sliding-window P50/P95/P99 latency & TTFT metrics (JSON + Prometheus), fault-injecting Mock LLM upstream, process-isolated benchmark suite, 45 async unit/integration tests, GitHub Actions CI, and Docker support.
+
+### 3. Developer & Agent Tooling
+- **[coding-worker-dispatcher](https://github.com/xtianWang/coding-worker-dispatcher)**: Explicit local coding-worker dispatch with bounded execution and Git evidence.
+- **[backend-issue-fixer-skill](https://github.com/xtianWang/backend-issue-fixer-skill)**: Evidence-driven backend bug-fixing skill emphasizing regression testing, minimal diffs, and hygiene.
+
+---
+
+## Tech Stack
+- **Languages**: Python, C/C++, SQL
+- **Backend & Async**: FastAPI, asyncio, httpx, Uvicorn, Pydantic, Docker, GitHub Actions
+- **AI / Agent**: LLM Gateway & Routing, MCP (Model Context Protocol), Hybrid RAG, Sandboxed Execution (gVisor)
+
+---
+
+📫 **Contact**: [811850735@qq.com](mailto:811850735@qq.com)
