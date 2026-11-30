@@ -18,9 +18,15 @@ CS Undergraduate (Class of 2028) · Focusing on **AI/Agent Engineering** & **Pyt
 
 - **Async Networking & Streaming**: FastAPI `lifespan`-managed shared `httpx.AsyncClient` connection pool, zero-buffer SSE token streaming with cancellation-safe resource cleanup, and `X-Request-ID` structured JSON access logs.
 - **Resilience & Concurrency Control**: Per-API-key async Token Bucket rate limiter (`429` + `Retry-After`), 3-state Circuit Breaker FSM (`CLOSED → OPEN → HALF_OPEN`), multi-upstream failover, TTL+LRU cache, and `asyncio.Future`-based **Singleflight** request coalescing.
-- **Observability & Offline Verification**: Built-in sliding-window P50/P95/P99 latency & TTFT metrics (JSON + Prometheus), fault-injecting Mock LLM upstream, process-isolated benchmark suite, 45 async unit/integration tests, GitHub Actions CI, and Docker support.
+- **Observability & Offline Verification**: Built-in sliding-window P50/P95/P99 latency & TTFT metrics (JSON + Prometheus), fault-injecting Mock LLM upstream, process-isolated benchmark suite, 47 async unit/integration tests, live SSE `/dashboard`, GitHub Actions CI, and Docker support.
 
-### 3. Developer & Agent Tooling
+### 3. [MiniHybridDB](https://github.com/xtianWang/MiniHybridDB) — Hybrid Vector & BM25 Search Engine
+> Lightweight hybrid retrieval engine from scratch (HNSW + BM25 + RRF + WAL/Snapshot + FastAPI + Recall/QPS bench CLI)
+
+- **Hybrid Retrieval**: Implemented **HNSW** approximate nearest-neighbor graph index (`cosine`/`L2`), **BM25** inverted index, and **RRF (Reciprocal Rank Fusion)** with metadata filtering.
+- **Durability & Concurrency**: Append-only **WAL** with `fsync` rollback protection + atomic Snapshot recovery, protected by read-write locks and verified with 27 unit/integration tests.
+
+### 4. Developer & Agent Tooling
 - **[coding-worker-dispatcher](https://github.com/xtianWang/coding-worker-dispatcher)**: Explicit local coding-worker dispatch with bounded execution and Git evidence.
 - **[backend-issue-fixer-skill](https://github.com/xtianWang/backend-issue-fixer-skill)**: Evidence-driven backend bug-fixing skill emphasizing regression testing, minimal diffs, and hygiene.
 
