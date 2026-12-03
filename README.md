@@ -37,6 +37,7 @@ CS Undergraduate (Class of 2028) · Focusing on **AI/Agent Engineering** & **Pyt
 ## Open Source Contributions
 
 - **[redis/redis-py #4726](https://github.com/redis/redis-py/pull/4726)**: Fixes awaitable handler support in asyncio PubSub and `KeyspaceNotifications` (under review).
+- **[aio-libs/aiohttp #14579](https://github.com/aio-libs/aiohttp/pull/14579)**: Fixes `FormData.add_field()` mutating `_is_multipart` before argument validation completes (under review).
 
 ---
 
